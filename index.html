@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f5f5f7">
   <title>Buildora Studio</title>
   <link rel="icon" type="image/png" href="https://i.postimg.cc/wvGDsjXM/Code-Generated-Image.png">
@@ -55,6 +55,7 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 76px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -64,11 +65,15 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body.locked {
       overflow: hidden;
+    }
+
+    a, button {
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* Barre de progression inspirée de l'édition Apple */
@@ -102,6 +107,7 @@
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       background: var(--nav-bg);
       border-bottom: 1px solid var(--hairline);
+      padding-top: env(safe-area-inset-top);
     }
 
     .topbar-inner {
@@ -124,6 +130,7 @@
       font-size: 0.95rem;
       font-weight: 600;
       letter-spacing: -0.02em;
+      flex-shrink: 0;
     }
 
     .brand img {
@@ -133,19 +140,35 @@
       object-fit: cover;
     }
 
+    .topbar nav {
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .topbar nav::-webkit-scrollbar {
+      display: none;
+    }
+
     .nav {
       display: flex;
       align-items: center;
       gap: 24px;
       list-style: none;
+      width: max-content;
     }
 
     .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
       text-decoration: none;
       color: var(--ink-secondary);
       font-size: 0.8125rem;
       font-weight: 400;
       letter-spacing: -0.01em;
+      white-space: nowrap;
       transition: color 0.25s ease;
     }
 
@@ -241,6 +264,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      min-height: 44px;
       padding: 12px 22px;
       border-radius: var(--radius-pill);
       font-size: 0.875rem;
@@ -326,6 +350,7 @@
       border-radius: 18px;
       object-fit: cover;
       border: 1px solid var(--hairline);
+      flex-shrink: 0;
     }
 
     .showcase-meta h3 {
@@ -472,6 +497,7 @@
       border-radius: 24px;
       background: var(--surface-solid);
       border: 1px solid var(--hairline);
+      overflow-wrap: anywhere;
     }
 
     .meta-box h3 {
@@ -510,7 +536,7 @@
 
     footer {
       border-top: 1px solid var(--hairline);
-      padding: 36px 0 56px;
+      padding: 36px 0 calc(56px + env(safe-area-inset-bottom));
       color: var(--ink-secondary);
       font-size: 0.8125rem;
     }
@@ -536,6 +562,9 @@
       font: inherit;
       cursor: pointer;
       text-decoration: none;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
     }
 
     .footer-actions a:hover,
@@ -562,22 +591,6 @@
       height: 100dvh;
       border: 0;
       display: block;
-    }
-
-    .viewer-exit {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 520;
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(20, 20, 22, 0.78);
-      color: #ffffff;
-      backdrop-filter: blur(12px);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      cursor: pointer;
     }
 
     #app-error {
@@ -628,7 +641,7 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 24px;
+      padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
       background: rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(8px);
     }
@@ -665,6 +678,11 @@
       justify-content: space-between;
     }
 
+    .consent-actions {
+      display: flex;
+      gap: 8px;
+    }
+
     .consent-card a {
       color: var(--accent);
       font-size: 0.875rem;
@@ -687,8 +705,35 @@
     }
 
     @media (max-width: 640px) {
-      .nav { gap: 14px; }
-      .section-head { flex-direction: column; align-items: flex-start; }
+      html { scroll-padding-top: 68px; }
+      :root { --radius-card: 22px; }
+      .topbar-inner,
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      .topbar-inner { gap: 12px; height: 50px; }
+      .brand span { font-size: 0.9rem; }
+      .nav { gap: 16px; }
+      .hero { padding: 52px 0 36px; transform: none; opacity: 1; }
+      .hero h1 { font-size: clamp(2.15rem, 10.5vw, 3rem); max-width: none; }
+      .stage-band { margin: 28px 0 40px; padding: 32px 22px; gap: 24px; }
+      .stage-band .btn-pill { width: 100%; }
+      .section { padding: 52px 0; }
+      .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 28px; }
+      .showcase-card,
+      .suite-item,
+      .era,
+      .meta-box,
+      .consent-card,
+      .error-box { padding: 22px; border-radius: 20px; }
+      .showcase-meta { gap: 16px; }
+      .showcase-meta img { width: 58px; height: 58px; border-radius: 14px; }
+      .suite-item { gap: 24px; }
+      .suite-foot { flex-direction: column; align-items: stretch; gap: 14px; }
+      .suite-foot .btn-pill { width: 100%; }
+      #consent-sheet { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+      .consent-row { flex-direction: column; align-items: stretch; }
+      .consent-actions { width: 100%; }
+      .consent-actions .btn-pill { flex: 1; }
+      .error-actions .btn-pill { width: 100%; }
     }
   </style>
 </head>
@@ -871,7 +916,7 @@
           <p>
             Textes, logiciels, interfaces et créations originales appartiennent à Buildora Studio. Toute reproduction non autorisée est refusée.
           </p>
-          <a href="https://buildorastudio2023.github.io/Store/reglement.html" target="_blank" rel="noopener noreferrer">
+          <a href="#" onclick="return false;">
             Consulter le règlement
           </a>
         </div>
@@ -890,7 +935,6 @@
   </footer>
 
   <div id="app-viewer" aria-hidden="true">
-    <button type="button" class="viewer-exit" id="close-app">Fermer · Échap</button>
     <iframe
       id="app-frame"
       title="Application Buildora Studio"
@@ -916,10 +960,10 @@
         Google Analytics n'est chargé qu'après votre accord afin d'analyser la fréquentation de Buildora Studio.
       </p>
       <div class="consent-row">
-        <a href="https://buildorastudio2023.github.io/Store/reglement.html" target="_blank" rel="noopener noreferrer">
+        <a href="#" onclick="return false;">
           Lire le règlement
         </a>
-        <div style="display:flex;gap:8px;">
+        <div class="consent-actions">
           <button type="button" class="btn-pill btn-light" id="consent-decline">Refuser</button>
           <button type="button" class="btn-pill btn-primary" id="consent-accept">Accepter</button>
         </div>
@@ -933,6 +977,7 @@
 
       /* 1. Défilement continu & parallaxe légère */
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isCompact = () => window.matchMedia("(max-width: 640px)").matches;
       const root = document.documentElement;
       const navLinks = [...document.querySelectorAll(".nav a")];
       const sections = navLinks
@@ -946,9 +991,11 @@
         const progress = Math.min(1, Math.max(0, window.scrollY / max));
         root.style.setProperty("--scroll-p", progress.toFixed(4));
 
-        if (!reduced) {
+        if (!reduced && !isCompact()) {
           const heroShift = Math.min(1, window.scrollY / Math.max(360, window.innerHeight * 0.75));
           root.style.setProperty("--hero-shift", heroShift.toFixed(4));
+        } else {
+          root.style.setProperty("--hero-shift", "0");
         }
 
         const pivot = window.scrollY + 140;
@@ -969,6 +1016,7 @@
           requestAnimationFrame(updateScroll);
         }
       }, { passive: true });
+      window.addEventListener("resize", updateScroll, { passive: true });
       updateScroll();
 
       /* 2. Révélation progressive */
@@ -1096,7 +1144,6 @@
       document.getElementById("retry-app").addEventListener("click", () => {
         if (activeLink) openApp(activeLink);
       });
-      document.getElementById("close-app").addEventListener("click", () => closeApp(true));
       window.addEventListener("popstate", () => closeApp(false));
       window.addEventListener("keydown", e => {
         if (e.key === "Escape") {
