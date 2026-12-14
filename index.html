@@ -3,21 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8fafc">
+  <meta name="theme-color" content="#f5f5f7">
   <title>Buildora Studio</title>
   <link rel="icon" type="image/png" href="https://i.postimg.cc/wvGDsjXM/Code-Generated-Image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Statistiques -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TYSD3XF4S"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-1TYSD3XF4S');
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after {
@@ -28,606 +19,537 @@
 
     :root {
       color-scheme: light dark;
-      --bg: #f8fafc;
-      --surface: #fff;
-      --hover: #f1f5f9;
-      --border: #e2e8f0;
-      --border-hover: #cbd5e1;
-      --text: #0f172a;
-      --sub: #475569;
-      --muted: #64748b;
-      --brand: #2563eb;
-      --brand-hover: #1d4ed8;
-      --glow: rgba(37, 99, 235, .12);
-      --promo: linear-gradient(135deg, #1e293b, #0f172a);
-      --promo-text: #fff;
-      --promo-sub: #94a3b8;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,.05);
-      --shadow-md: 0 10px 25px -5px rgba(0,0,0,.05);
+      --bg: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --nav-bg: rgba(245, 245, 247, 0.74);
+      --ink: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --accent: #0066cc;
+      --accent-hover: #0055b3;
+      --stage-dark: #09090b;
+      --stage-ink: #f5f5f7;
+      --stage-muted: #a1a1aa;
+      --radius-card: 28px;
+      --radius-pill: 980px;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1080px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0b0f17;
-        --surface: #111827;
-        --hover: #1f293d;
-        --border: #1f2937;
-        --border-hover: #374151;
-        --text: #f9fafb;
-        --sub: #9ca3af;
-        --muted: #6b7280;
-        --brand: #3b82f6;
-        --brand-hover: #2563eb;
-        --glow: rgba(59,130,246,.15);
-        --promo: linear-gradient(135deg,#111827,#1f2937);
-        --promo-text: #f9fafb;
-        --promo-sub: #9ca3af;
-        --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
-        --shadow-md: 0 12px 24px -10px rgba(0,0,0,.5);
+        --bg: #000000;
+        --surface: rgba(28, 28, 30, 0.72);
+        --surface-solid: #141416;
+        --nav-bg: rgba(0, 0, 0, 0.72);
+        --ink: #f5f5f7;
+        --ink-secondary: #98989d;
+        --hairline: rgba(255, 255, 255, 0.12);
+        --accent: #2997ff;
+        --accent-hover: #52adff;
+        --stage-dark: #0c0d10;
       }
     }
 
-    body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
     }
 
-    body.app-open {
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body.locked {
       overflow: hidden;
     }
 
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    /* Chargement */
-    #loader {
+    /* Barre de progression inspirée de l'édition Apple */
+    .scroll-track {
       position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      transition: opacity .3s, visibility .3s;
-    }
-
-    #loader.fade-out {
-      opacity: 0;
-      visibility: hidden;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 250;
       pointer-events: none;
+      background: transparent;
     }
 
-    .spinner {
-      width: 40px;
-      height: 40px;
-      border: 3px solid var(--border);
-      border-top-color: var(--brand);
-      border-radius: 50%;
-      animation: spin .8s linear infinite;
+    .scroll-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-p, 0));
+      background: var(--ink);
+      opacity: 0.45;
+      transition: transform 0.08s linear;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .loader-text {
-      color: var(--sub);
-      font-size: .875rem;
-    }
-
-    /* Navigation */
-    .navbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    /* Navigation translucide */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 200;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .nav-container {
-      max-width: 1140px;
-      margin: auto;
-      padding: .875rem 1.5rem;
+    .topbar-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 52px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      justify-content: space-between;
+      gap: 24px;
     }
 
     .brand {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -.02em;
-      white-space: nowrap;
-    }
-
-    .brand-accent {
-      color: var(--brand);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: .25rem;
-      list-style: none;
-      background: var(--bg);
-      padding: .25rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-    }
-
-    .nav-links a {
-      display: block;
-      padding: .4rem 1rem;
-      color: var(--sub);
-      font-size: .875rem;
-      font-weight: 500;
-      text-decoration: none;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .nav-links a.active {
-      color: #fff;
-      background: var(--brand);
-    }
-
-    /* Pages */
-    main {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 5rem;
-      flex: 1;
-    }
-
-    .page-section {
-      display: none;
-    }
-
-    .page-section.active {
-      display: block;
-      animation: page-in .2s ease;
-    }
-
-    @keyframes page-in {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Promotion */
-    .promo-banner {
-      background: var(--promo);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      margin-bottom: 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      box-shadow: var(--shadow-md);
-    }
-
-    .promo-content {
-      max-width: 700px;
-    }
-
-    .promo-badge {
-      display: inline-block;
-      color: #fff;
-      background: #e11d48;
-      font-size: .75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      padding: .2rem .6rem;
-      border-radius: 4px;
-      margin-bottom: .75rem;
-    }
-
-    .promo-title {
-      color: var(--promo-text);
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: .5rem;
-    }
-
-    .promo-desc {
-      color: var(--promo-sub);
-      font-size: .95rem;
-    }
-
-    .btn-promo {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: .5rem;
-      padding: .75rem 1.25rem;
-      background: #fff;
-      color: #0f172a;
-      font-size: .9rem;
-      font-weight: 700;
+      gap: 10px;
       text-decoration: none;
-      border-radius: var(--radius-md);
-      white-space: nowrap;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
-    .btn-promo:hover {
-      background: #f1f5f9;
-    }
-
-    .btn-promo svg,
-    .btn-launch svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* Réalisations */
-    .clients-section {
-      margin-bottom: 3rem;
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--brand);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-    }
-
-    .clients-header {
-      margin-bottom: 1.5rem;
-    }
-
-    .clients-badge {
-      display: inline-block;
-      margin-bottom: .5rem;
-      padding: .25rem .75rem;
-      border-radius: 999px;
-      color: var(--brand);
-      background: var(--glow);
-      font-size: .75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .clients-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    .clients-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-      gap: 1.25rem;
-    }
-
-    .client-card {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.25rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .client-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--radius-sm);
+    .brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--surface);
     }
 
-    .client-name {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .client-status {
+    .nav {
       display: flex;
       align-items: center;
-      gap: .4rem;
-      margin-top: .3rem;
-      color: var(--sub);
-      font-size: .8125rem;
+      gap: 24px;
+      list-style: none;
     }
 
-    .status-pulse,
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .nav a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      transition: color 0.25s ease;
     }
 
-    .status-pulse {
-      background: #3b82f6;
+    .nav a:hover,
+    .nav a[aria-current="true"] {
+      color: var(--ink);
     }
 
-    .status-dot {
-      background: #10b981;
+    .wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    /* Présentation */
+    /* Hero éditorial */
     .hero {
-      max-width: 700px;
-      margin-bottom: 2rem;
+      padding: clamp(88px, 14vw, 156px) 0 clamp(64px, 9vw, 112px);
+      text-align: center;
+      transform: translateY(calc(var(--hero-shift, 0) * -28px));
+      opacity: calc(1 - var(--hero-shift, 0) * 0.35);
+      will-change: transform, opacity;
+    }
+
+    .eyebrow {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -.03em;
-      margin-bottom: .75rem;
+      font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.038em;
+      max-width: 15ch;
+      margin: 0 auto 24px;
     }
 
     .hero p {
-      color: var(--sub);
-      font-size: 1.125rem;
+      font-size: clamp(1.0625rem, 2vw, 1.3125rem);
+      line-height: 1.48;
+      letter-spacing: -0.015em;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+      margin: 0 auto;
     }
 
-    /* Applications */
-    .app-grid {
+    /* Scène sombre : Buildora Game Store */
+    .stage-band {
+      margin: 24px 0 96px;
+      padding: clamp(48px, 8vw, 96px) clamp(28px, 6vw, 72px);
+      border-radius: var(--radius-card);
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(41, 151, 255, 0.22), transparent 65%),
+        var(--stage-dark);
+      color: var(--stage-ink);
       display: grid;
-      grid-template-columns: repeat(auto-fill,minmax(min(100%,330px),1fr));
-      gap: 1.5rem;
+      grid-template-columns: 1.35fr auto;
+      align-items: end;
+      gap: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .app-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1.75rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      transition: transform .2s, background .2s, border-color .2s;
-    }
-
-    .app-card:hover {
-      border-color: var(--border-hover);
-      background: var(--hover);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .app-icon {
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .app-icon svg {
-      width: 24px;
-      height: 24px;
-      fill: var(--brand);
-    }
-
-    .card-title-group h2 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-
-    .card-tag {
-      display: inline-block;
-      margin-top: .2rem;
-      color: var(--brand);
-      font-size: .75rem;
-      font-weight: 600;
+    .stage-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: .03em;
+      color: #64d2ff;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: block;
     }
 
-    .app-desc {
-      margin-bottom: 1.75rem;
-      color: var(--sub);
-      font-size: .9375rem;
-      line-height: 1.6;
+    .stage-band h2 {
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 600;
+      letter-spacing: -0.032em;
+      line-height: 1.08;
+      margin-bottom: 14px;
     }
 
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .75rem;
-      border-top: 1px solid var(--border);
-      padding-top: 1.25rem;
+    .stage-band p {
+      color: var(--stage-muted);
+      font-size: 1.0625rem;
+      max-width: 44ch;
     }
 
-    .app-status {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      color: var(--muted);
-      font-size: .8125rem;
-      font-weight: 500;
-    }
-
-    .btn-launch {
+    .btn-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: .4rem;
-      padding: .5rem 1rem;
-      background: var(--brand);
-      color: #fff;
-      border: 1px solid var(--brand);
-      border-radius: var(--radius-sm);
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 500;
       text-decoration: none;
-      font-size: .875rem;
-      font-weight: 600;
+      border: 0;
       cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.35s var(--ease-apple), background-color 0.25s ease;
     }
 
-    .btn-launch:hover {
-      background: var(--brand-hover);
-      border-color: var(--brand-hover);
+    .btn-pill:active {
+      transform: scale(0.97);
     }
 
-    /* Pages À propos, Contact et Mentions légales */
-    .content-card {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
+    .btn-light {
+      background: #f5f5f7;
+      color: #1d1d1f;
     }
 
-    .content-card h1 {
-      font-size: 1.875rem;
-      font-weight: 800;
-      margin-bottom: 1.5rem;
+    .btn-light:hover {
+      background: #ffffff;
     }
 
-    .content-card p {
-      color: var(--sub);
-      font-size: 1rem;
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
     }
 
-    .content-card p:last-child {
-      margin-bottom: 0;
+    .btn-primary:hover {
+      background: var(--accent-hover);
     }
 
-    .info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-top: 2rem;
+    /* Sections de défilement */
+    .section {
+      padding: clamp(72px, 10vw, 128px) 0;
+      border-top: 1px solid var(--hairline);
     }
 
-    .info-item {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      padding: 1.25rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow-wrap: anywhere;
-    }
-
-    .info-icon {
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    .info-icon svg {
-      width: 20px;
-      height: 20px;
-      fill: var(--brand);
-    }
-
-    .info-details label {
-      display: block;
-      color: var(--muted);
-      font-size: .75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-
-    .info-details a {
-      color: var(--text);
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .info-details a:hover {
-      color: var(--brand);
-    }
-
-    /* Pied de page */
-    footer {
-      margin-top: auto;
-      padding: 2rem 1.5rem;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-container {
-      max-width: 1140px;
-      margin: auto;
+    .section-head {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+      max-width: 36ch;
+    }
+
+    /* Réalisation : Le Dernier Verrou */
+    .showcase-card {
+      display: flex;
       align-items: center;
-      color: var(--sub);
-      font-size: .875rem;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 36px;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
     }
 
-    .footer-link {
-      color: var(--sub);
+    .showcase-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .showcase-meta img {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid var(--hairline);
+    }
+
+    .showcase-meta h3 {
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #30d158;
+    }
+
+    .dot.pending {
+      background: #0a84ff;
+    }
+
+    /* Suite d'applications */
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .suite-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 32px;
+      border-radius: var(--radius-card);
+      background: var(--surface-solid);
+      border: 1px solid var(--hairline);
+      transition: transform 0.5s var(--ease-apple), border-color 0.3s ease;
+    }
+
+    .suite-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(128, 128, 128, 0.28);
+    }
+
+    .suite-domain {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .suite-item h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .suite-item p {
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .suite-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Chronologie éditoriale — À propos */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .story-sticky {
+      position: sticky;
+      top: 84px;
+    }
+
+    .story-sticky h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .story-sticky p {
+      color: var(--ink-secondary);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .era {
+      padding: 28px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+
+    .era-year {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .era p {
+      color: var(--ink);
+      font-size: 0.9625rem;
+    }
+
+    /* Contact & Mentions */
+    .meta-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .meta-box {
+      padding: 32px;
+      border-radius: 24px;
+      background: var(--surface-solid);
+      border: 1px solid var(--hairline);
+    }
+
+    .meta-box h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .meta-box p {
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      margin-bottom: 14px;
+    }
+
+    .meta-box a {
+      color: var(--accent);
       text-decoration: none;
-      cursor: pointer;
+      font-weight: 500;
     }
 
-    .footer-link:hover {
-      color: var(--brand);
+    .meta-box a:hover {
       text-decoration: underline;
     }
 
-    /* Visionneuse : l'application occupe tout l'écran, sans barre supérieure */
+    /* Révélation au défilement */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s var(--ease-apple), transform 0.8s var(--ease-apple);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 36px 0 56px;
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-actions a,
+    .footer-actions button {
+      background: none;
+      border: 0;
+      color: var(--ink-secondary);
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .footer-actions a:hover,
+    .footer-actions button:hover {
+      color: var(--ink);
+    }
+
+    /* Visionneuse plein écran */
     #app-viewer {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 20000;
-      width: 100%;
-      height: 100%;
-      height: 100dvh;
-      background: #fff;
+      z-index: 500;
+      background: #ffffff;
     }
 
     #app-viewer.visible {
@@ -635,20 +557,35 @@
     }
 
     #app-frame {
-      display: block;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       border: 0;
-      background: #fff;
+      display: block;
+    }
+
+    .viewer-exit {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 520;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 20, 22, 0.78);
+      color: #ffffff;
+      backdrop-filter: blur(12px);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
     }
 
     #app-error {
       display: none;
       position: absolute;
       inset: 0;
-      padding: 2rem;
+      padding: 24px;
       background: var(--bg);
-      color: var(--text);
       align-items: center;
       justify-content: center;
       text-align: center;
@@ -658,368 +595,333 @@
       display: flex;
     }
 
-    .error-card {
-      max-width: 520px;
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+    .error-box {
+      max-width: 480px;
+      padding: 32px;
+      border-radius: 24px;
+      background: var(--surface-solid);
+      border: 1px solid var(--hairline);
     }
 
-    .error-card h2 {
-      margin-bottom: .75rem;
+    .error-box h2 {
+      margin-bottom: 10px;
+      font-size: 1.35rem;
     }
 
-    .error-card p {
-      color: var(--sub);
-      margin-bottom: 1.25rem;
+    .error-box p {
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
     }
 
     .error-actions {
       display: flex;
+      gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
-      gap: .75rem;
     }
 
-    .error-actions button,
-    .error-actions a {
-      display: inline-flex;
-      align-items: center;
+    /* Consentement discret aligné au système */
+    #consent-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: none;
+      align-items: flex-end;
       justify-content: center;
-      padding: .65rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--brand);
-      color: white;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
     }
 
-    .error-actions a {
-      background: var(--surface);
-      color: var(--text);
+    #consent-sheet.open {
+      display: flex;
+    }
+
+    .consent-card {
+      width: 100%;
+      max-width: 560px;
+      padding: 28px;
+      border-radius: 24px;
+      background: var(--surface-solid);
+      border: 1px solid var(--hairline);
+    }
+
+    .consent-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .consent-card p {
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .consent-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .consent-card a {
+      color: var(--accent);
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-reveal] { opacity: 1; transform: none; transition: none; }
+      .hero { transform: none; opacity: 1; }
+    }
+
+    @media (max-width: 900px) {
+      .suite-grid,
+      .story-grid,
+      .meta-columns { grid-template-columns: 1fr; }
+      .stage-band,
+      .showcase-card { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
+      .story-sticky { position: static; }
     }
 
     @media (max-width: 640px) {
-      .nav-container {
-        flex-direction: column;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .nav-links a {
-        padding: .4rem .8rem;
-      }
-
-      main {
-        padding: 1.5rem 1rem 3rem;
-      }
-
-      .hero h1 {
-        font-size: 1.875rem;
-      }
-
-      .promo-banner {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 1.5rem;
-      }
-
-      .btn-promo {
-        width: 100%;
-      }
-
-      .clients-section {
-        padding: 1.25rem;
-      }
-
-      .content-card {
-        padding: 1.5rem;
-      }
-
-      .footer-container {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
-      }
+      .nav { gap: 14px; }
+      .section-head { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
-
 <body>
-  <!-- Chargement du catalogue -->
-  <div id="loader">
-    <div class="spinner"></div>
-    <div class="loader-text">Chargement des ressources...</div>
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-fill"></div>
   </div>
 
-  <!-- Navigation du catalogue -->
-  <nav class="navbar" id="main-navbar">
-    <div class="nav-container">
-      <a href="#" class="brand" onclick="showPage('Store'); return false;">
-        Buildora<span class="brand-accent">Studio</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img src="https://i.postimg.cc/wvGDsjXM/Code-Generated-Image.png" alt="">
+        <span>Buildora Studio</span>
       </a>
-
-      <ul class="nav-links">
-        <li><a id="nav-Store" class="active" href="#store" onclick="showPage('Store'); return false;">Store</a></li>
-        <li><a id="nav-apropos" href="#apropos" onclick="showPage('apropos'); return false;">À propos</a></li>
-        <li><a id="nav-contact" href="#contact" onclick="showPage('contact'); return false;">Contact</a></li>
-      </ul>
+      <nav aria-label="Navigation principale">
+        <ul class="nav">
+          <li><a href="#store" aria-current="true">Store</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main id="main-content">
-    <!-- STORE -->
-    <section id="Store" class="page-section active">
-      <aside class="promo-banner">
-        <div class="promo-content">
-          <span class="promo-badge">Création Buildora</span>
-          <h2 class="promo-title">Découvrez Buildora Game Store</h2>
-          <p class="promo-desc">
-            Le nouveau portail de jeux vidéos en ligne.
-          </p>
+  <main id="top">
+    <section class="wrap hero">
+      <p class="eyebrow">Buildora Studio</p>
+      <h1>Des outils web pensés avec retenue.</h1>
+      <p>
+        Une suite d'applications, d'espaces d'apprentissage et de solutions sur mesure conçues pour durer — sans surcharge visuelle.
+      </p>
+
+      <div class="stage-band" data-reveal>
+        <div>
+          <span class="stage-tag">Création Buildora</span>
+          <h2>Buildora Game Store</h2>
+          <p>Le nouveau portail de jeux vidéo en ligne, pensé pour un accès direct.</p>
         </div>
-        <!-- Buildora Game Store conserve son lien externe -->
-        <a href="https://buildorastudio2023.github.io/buildoragamestore/index.html" class="btn-promo" target="_blank" rel="noopener noreferrer">
-          Visiter le site
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2z"/>
-          </svg>
+        <a class="btn-pill btn-light"
+           href="https://buildorastudio2023.github.io/buildoragamestore/index.html"
+           target="_blank"
+           rel="noopener noreferrer">
+          Visiter le portail
         </a>
-      </aside>
+      </div>
+    </section>
 
-      <section class="clients-section">
-        <div class="clients-header">
-          <span class="clients-badge">Nos réalisations</span>
-          <h2 class="clients-title">Jeu conçu par Buildora Studio</h2>
-        </div>
+    <section id="realisations" class="wrap section">
+      <div class="section-head" data-reveal>
+        <h2>Réalisation</h2>
+        <p>Un projet original développé en interne par Buildora Studio.</p>
+      </div>
 
-        <div class="clients-grid">
-          <div class="client-card">
-            <img
-              src="https://i.ibb.co/p6GqvwVC/ICONE.jpg"
-              alt="Logo du 112"
-              class="client-logo"
-              loading="lazy"
-            >
-            <div>
-              <div class="client-name">Le Dernier Verrou</div>
-              <div class="client-status">
-                <span class="status-pulse"></span>
-                En attente de déploiement
-              </div>
+      <div class="showcase-card" data-reveal>
+        <div class="showcase-meta">
+          <img src="https://i.ibb.co/p6GqvwVC/ICONE.jpg" alt="Icône du jeu Le Dernier Verrou" loading="lazy">
+          <div>
+            <h3>Le Dernier Verrou</h3>
+            <div class="status-pill">
+              <span class="dot pending"></span>
+              En attente de déploiement
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <header class="hero">
-        <h1>Suite d'applications & outils web</h1>
-        <p>
-          Découvrez les solutions logicielles développées par Buildora Studio pour optimiser votre gestion, vos projets et vos flux de travail.
-        </p>
-      </header>
+    <section id="store" class="wrap section">
+      <div class="section-head" data-reveal>
+        <h2>La suite</h2>
+        <p>Trois logiciels distincts, ouverts en plein écran sans quitter votre session.</p>
+      </div>
 
-      <div class="app-grid">
-        <!-- Torreia -->
-        <article class="app-card">
+      <div class="suite-grid">
+        <article class="suite-item" data-reveal>
           <div>
-            <div class="card-top">
-              <div class="app-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                </svg>
-              </div>
-              <div class="card-title-group">
-                <h2>Torreia</h2>
-                <span class="card-tag">Productivité</span>
-              </div>
-            </div>
-            <p class="app-desc">
-              Torreia est le logiciel de gestion de caisse nouvelle génération conçu pour les cafés et coffee shops. Il transforme chaque transaction en données exploitables pour piloter vos ventes, optimiser vos stocks et simplifier votre quotidien.
+            <span class="suite-domain">Productivité</span>
+            <h3>Torreia</h3>
+            <p>
+              Logiciel de gestion de caisse nouvelle génération pour cafés et coffee shops : ventes, stocks et pilotage quotidien.
             </p>
           </div>
-          <div class="card-footer">
-            <span class="app-status"><span class="status-dot"></span>V 1.2.1</span>
-            <a href="https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/Torreia.html"
-               class="btn-launch"
+          <div class="suite-foot">
+            <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 1.2.1</span>
+            <a class="btn-pill btn-primary"
+               href="https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/Torreia.html"
                data-app="torreia"
                data-base="https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/"
                data-title="Torreia">
               Ouvrir
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2z"/>
-              </svg>
             </a>
           </div>
         </article>
 
-        <!-- EduLycée -->
-        <article class="app-card">
+        <article class="suite-item" data-reveal>
           <div>
-            <div class="card-top">
-              <div class="app-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
-                </svg>
-              </div>
-              <div class="card-title-group">
-                <h2>EduLycée</h2>
-                <span class="card-tag">Éducation & apprentissage</span>
-              </div>
-            </div>
-            <p class="app-desc">
-              Plateforme d'apprentissage numérique interactive conçue pour accompagner les lycéens dans leur suivi scolaire et la révision de leurs programmes.
+            <span class="suite-domain">Éducation &amp; apprentissage</span>
+            <h3>EduLycée</h3>
+            <p>
+              Plateforme numérique interactive pour accompagner les lycéens dans leur suivi et la révision des programmes.
             </p>
           </div>
-          <div class="card-footer">
-            <span class="app-status"><span class="status-dot"></span>V 1.0</span>
-            <a href="https://raw.githubusercontent.com/buildorastudio2023/Edu-Lycee/refs/heads/main/index.html"
-               class="btn-launch"
+          <div class="suite-foot">
+            <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 1.0</span>
+            <a class="btn-pill btn-primary"
+               href="https://raw.githubusercontent.com/buildorastudio2023/Edu-Lycee/refs/heads/main/index.html"
                data-app="edulycee"
                data-base="https://buildorastudio2023.github.io/Edu-Lycee/"
                data-title="EduLycée">
               Ouvrir
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2z"/>
-              </svg>
             </a>
           </div>
         </article>
 
-        <!-- PatchWork -->
-        <article class="app-card">
+        <article class="suite-item" data-reveal>
           <div>
-            <div class="card-top">
-              <div class="app-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/>
-                </svg>
-              </div>
-              <div class="card-title-group">
-                <h2>PatchWork</h2>
-                <span class="card-tag">Montage & production de pages web</span>
-              </div>
-            </div>
-            <p class="app-desc">
-              Solution de gestion et d'organisation pour vos projets de site web, simplifiant les étapes de préparation et d'assemblage.
+            <span class="suite-domain">Production web</span>
+            <h3>PatchWork</h3>
+            <p>
+              Organisation et assemblage de projets web, de la préparation initiale jusqu'à la mise en page finale.
             </p>
           </div>
-          <div class="card-footer">
-            <span class="app-status"><span class="status-dot"></span>V 1.1</span>
-            <a href="https://raw.githubusercontent.com/buildorastudio2023/PatchWork/refs/heads/main/index.html"
-               class="btn-launch"
+          <div class="suite-foot">
+            <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 1.1</span>
+            <a class="btn-pill btn-primary"
+               href="https://raw.githubusercontent.com/buildorastudio2023/PatchWork/refs/heads/main/index.html"
                data-app="patchwork"
                data-base="https://buildorastudio2023.github.io/PatchWork/"
                data-title="PatchWork">
               Ouvrir
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H5v12h12v-6h2v6c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2z"/>
-              </svg>
             </a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- À PROPOS -->
-    <section id="apropos" class="page-section">
-      <article class="content-card">
-        <h1>À propos de Buildora Studio</h1>
-        <p>
-          Buildora Studio, anciennement Meta Service, est un projet créé en 2023 avec pour objectif d’apprendre, d’expérimenter et de développer progressivement des compétences dans le domaine du numérique.
-        </p>
-        <p>
-          En 2023, le projet a commencé par l’apprentissage de l’algorithmique et de la programmation à travers la conception de plusieurs projets personnels. Cette première étape nous a permis de comprendre progressivement la logique de programmation, de créer nos premiers projets et d’apprendre principalement en pratiquant et en expérimentant différentes idées.
-        </p>
-        <p>
-          En 2025, nous avons commencé à nous orienter davantage vers la conception d’applications web. Plusieurs sites et projets de test ont été réalisés afin d’apprendre à concevoir des interfaces web, à structurer des applications et à mieux comprendre le fonctionnement du développement web.
-        </p>
-        <p>
-          En 2026, le projet a évolué avec un changement d’identité : Meta Service devient Buildora Studio. Cette nouvelle identité accompagne une nouvelle orientation du projet, avec la volonté de concevoir des solutions numériques destinées au public.
-        </p>
-        <p>
-          Nous avons ainsi commencé à développer des outils d’aide et de travail, ainsi que des solutions permettant de concevoir des sites web sur mesure. L’objectif est de transformer les connaissances et l’expérience acquises au cours des années précédentes en projets concrets, utiles et accessibles.
-        </p>
-        <p>
-          Aujourd’hui, Buildora Studio continue donc d’évoluer autour de trois axes : la création d’outils numériques, le développement de solutions web et la conception de sites sur mesure, tout en continuant à expérimenter de nouvelles idées et technologies.
-        </p>
-      </article>
-    </section>
+    <section id="apropos" class="wrap section">
+      <div class="story-grid">
+        <div class="story-sticky" data-reveal>
+          <h2>De Meta Service à Buildora Studio.</h2>
+          <p>
+            Une trajectoire construite par l'expérimentation, la logique et la mise en production d'outils utiles.
+          </p>
+        </div>
 
-    <!-- CONTACT -->
-    <section id="contact" class="page-section">
-      <div class="content-card">
-        <h1>Contactez-nous</h1>
-        <p>
-          Pour toute question, demande de partenariat ou information complémentaire, retrouvez nos coordonnées ci-dessous.
-        </p>
-        <div class="info-list">
-          <div class="info-item">
-            <div class="info-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-              </svg>
-            </div>
-            <div class="info-details">
-              <label>Adresse e-mail</label>
-              <a href="mailto:metaserviceofficiel@gmail.com">metaserviceofficiel@gmail.com</a>
-            </div>
-          </div>
+        <div class="timeline">
+          <article class="era" data-reveal>
+            <span class="era-year">2023</span>
+            <p>
+              Naissance du projet sous le nom de Meta Service : apprentissage de l'algorithmique et premiers projets personnels.
+            </p>
+          </article>
+          <article class="era" data-reveal>
+            <span class="era-year">2025</span>
+            <p>
+              Orientation vers les applications web, la structuration d'interfaces et l'expérimentation de nouvelles architectures.
+            </p>
+          </article>
+          <article class="era" data-reveal>
+            <span class="era-year">2026</span>
+            <p>
+              Adoption de l'identité Buildora Studio autour de trois axes : outils numériques, solutions web et sites sur mesure.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- MENTIONS LÉGALES -->
-    <section id="droits" class="page-section">
-      <article class="content-card">
-        <h1>Mentions légales & droits d'auteur</h1>
-        <p>
-          Les contenus présents sur ce site, notamment les textes, logiciels, interfaces, éléments graphiques, logos et créations originales, sont présentés par Buildora Studio.
-        </p>
-        <p>
-          Toute utilisation, reproduction ou redistribution non autorisée de ces éléments est refusée, sous réserve des droits et exceptions prévus par les lois applicables.
-        </p>
-        <p>
-          Buildora Studio se réserve le droit de faire valoir ses droits lorsque la législation applicable le permet.
-        </p>
-      </article>
+    <section id="contact" class="wrap section">
+      <div class="meta-columns">
+        <div class="meta-box" data-reveal>
+          <h3>Contact</h3>
+          <p>Questions, partenariats ou demandes de conception sur mesure.</p>
+          <a href="mailto:metaserviceofficiel@gmail.com">metaserviceofficiel@gmail.com</a>
+        </div>
+
+        <div id="droits" class="meta-box" data-reveal>
+          <h3>Mentions légales</h3>
+          <p>
+            Textes, logiciels, interfaces et créations originales appartiennent à Buildora Studio. Toute reproduction non autorisée est refusée.
+          </p>
+          <a href="https://buildorastudio2023.github.io/Store/reglement.html" target="_blank" rel="noopener noreferrer">
+            Consulter le règlement
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer id="main-footer">
-    <div class="footer-container">
-      <p>
-        &copy; 2026 Buildora Studio.
-        <a href="#droits" class="footer-link" onclick="showPage('droits'); return false;">Tous droits réservés.</a>
-      </p>
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Buildora Studio. Tous droits réservés.</span>
+      <div class="footer-actions">
+        <a href="#droits">Mentions</a>
+        <button type="button" id="open-consent">Confidentialité</button>
+      </div>
     </div>
   </footer>
 
-  <!-- Visionneuse plein écran : aucune barre supérieure -->
   <div id="app-viewer" aria-hidden="true">
+    <button type="button" class="viewer-exit" id="close-app">Fermer · Échap</button>
     <iframe
       id="app-frame"
       title="Application Buildora Studio"
-      allow="fullscreen; clipboard-read; clipboard-write"
+      sandbox="allow-scripts allow-forms allow-popups allow-modals"
       referrerpolicy="strict-origin-when-cross-origin">
     </iframe>
-
     <div id="app-error">
-      <div class="error-card">
-        <h2>Impossible de charger cette application</h2>
-        <p id="app-error-message">
-          Vérifie ta connexion Internet et que le fichier HTML existe bien dans le dépôt GitHub.
-        </p>
+      <div class="error-box">
+        <h2>Chargement impossible</h2>
+        <p id="app-error-message"></p>
         <div class="error-actions">
-          <button type="button" id="retry-app">Réessayer</button>
-          <button type="button" id="close-app">Retour au catalogue</button>
-          <a id="open-source" href="#" target="_blank" rel="noopener noreferrer">Ouvrir le fichier source</a>
+          <button type="button" class="btn-pill btn-primary" id="retry-app">Réessayer</button>
+          <a class="btn-pill btn-light" id="open-source" href="#" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="consent-sheet" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+    <div class="consent-card">
+      <h2 id="consent-title">Mesure d'audience</h2>
+      <p>
+        Google Analytics n'est chargé qu'après votre accord afin d'analyser la fréquentation de Buildora Studio.
+      </p>
+      <div class="consent-row">
+        <a href="https://buildorastudio2023.github.io/Store/reglement.html" target="_blank" rel="noopener noreferrer">
+          Lire le règlement
+        </a>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-pill btn-light" id="consent-decline">Refuser</button>
+          <button type="button" class="btn-pill btn-primary" id="consent-accept">Accepter</button>
         </div>
       </div>
     </div>
@@ -1029,408 +931,180 @@
     (() => {
       "use strict";
 
-      const loader = document.getElementById("loader");
+      /* 1. Défilement continu & parallaxe légère */
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const root = document.documentElement;
+      const navLinks = [...document.querySelectorAll(".nav a")];
+      const sections = navLinks
+        .map(a => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      let ticking = false;
+      const updateScroll = () => {
+        ticking = false;
+        const max = Math.max(1, root.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / max));
+        root.style.setProperty("--scroll-p", progress.toFixed(4));
+
+        if (!reduced) {
+          const heroShift = Math.min(1, window.scrollY / Math.max(360, window.innerHeight * 0.75));
+          root.style.setProperty("--hero-shift", heroShift.toFixed(4));
+        }
+
+        const pivot = window.scrollY + 140;
+        let currentId = "store";
+        for (const sec of sections) {
+          if (sec.offsetTop <= pivot) currentId = sec.id;
+        }
+        navLinks.forEach(a => {
+          const active = a.getAttribute("href") === "#" + currentId;
+          if (active) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      };
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScroll);
+        }
+      }, { passive: true });
+      updateScroll();
+
+      /* 2. Révélation progressive */
+      const reveals = document.querySelectorAll("[data-reveal]");
+      if (reduced || !("IntersectionObserver" in window)) {
+        reveals.forEach(el => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        reveals.forEach(el => io.observe(el));
+      }
+
+      /* 3. Consentement & chargement différé de Google Analytics */
+      const CONSENT_KEY = "buildora_ga_consent_v1";
+      const sheet = document.getElementById("consent-sheet");
+      const btnAccept = document.getElementById("consent-accept");
+      const btnDecline = document.getElementById("consent-decline");
+      const btnOpenConsent = document.getElementById("open-consent");
+      let gaLoaded = false;
+
+      function loadAnalytics() {
+        if (gaLoaded) return;
+        gaLoaded = true;
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-1TYSD3XF4S";
+        document.head.appendChild(script);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", "G-1TYSD3XF4S", { anonymize_ip: true });
+      }
+
+      function setConsent(value) {
+        try { localStorage.setItem(CONSENT_KEY, value); } catch (_) {}
+        sheet.classList.remove("open");
+        document.body.classList.remove("locked");
+        if (value === "granted") loadAnalytics();
+      }
+
+      let savedConsent = null;
+      try { savedConsent = localStorage.getItem(CONSENT_KEY); } catch (_) {}
+
+      if (savedConsent === "granted") {
+        loadAnalytics();
+      } else if (!savedConsent) {
+        sheet.classList.add("open");
+        document.body.classList.add("locked");
+      }
+
+      btnAccept.addEventListener("click", () => setConsent("granted"));
+      btnDecline.addEventListener("click", () => setConsent("denied"));
+      btnOpenConsent.addEventListener("click", () => {
+        sheet.classList.add("open");
+        document.body.classList.add("locked");
+      });
+
+      /* 4. Visionneuse plein écran */
       const viewer = document.getElementById("app-viewer");
       const frame = document.getElementById("app-frame");
       const errorPanel = document.getElementById("app-error");
-      const errorMessage = document.getElementById("app-error-message");
-      const retryButton = document.getElementById("retry-app");
-      const closeButton = document.getElementById("close-app");
-      const openSourceLink = document.getElementById("open-source");
+      const errorMsg = document.getElementById("app-error-message");
+      const openSource = document.getElementById("open-source");
+      let activeLink = null;
+      let token = 0;
 
-      let currentApp = null;
-      let loadingToken = 0;
-      let previousScrollY = 0;
-
-      /* Fin du chargement initial */
-      window.addEventListener("load", () => {
-        loader.classList.add("fade-out");
-        window.setTimeout(() => {
-          loader.style.display = "none";
-        }, 350);
-      });
-
-      /* Navigation entre les pages du catalogue */
-      window.showPage = function(pageId) {
-        if (viewer.classList.contains("visible")) {
-          closeApplication(false);
-        }
-
-        document.querySelectorAll(".page-section").forEach(section => {
-          section.classList.toggle("active", section.id === pageId);
-        });
-
-        document.querySelectorAll(".nav-links a").forEach(link => {
-          link.classList.remove("active");
-        });
-
-        const activeLink = document.getElementById("nav-" + pageId);
-        if (activeLink) activeLink.classList.add("active");
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-
-      /*
-       * Les adresses raw fournissent le code HTML.
-       * Le HTML récupéré est injecté dans une iframe plein écran.
-       * La balise <base> permet aux fichiers CSS, images et scripts
-       * relatifs de rechercher leurs ressources à la bonne adresse.
-       */
-      async function launchApplication(link) {
-        const app = {
-          url: link.href,
-          base: link.dataset.base,
-          title: link.dataset.title || "Application",
-          token: ++loadingToken
-        };
-
-        currentApp = app;
-        previousScrollY = window.scrollY;
-
-        document.body.classList.add("app-open");
+      async function openApp(link) {
+        activeLink = link;
+        const myToken = ++token;
         viewer.classList.add("visible");
         viewer.setAttribute("aria-hidden", "false");
         errorPanel.classList.remove("visible");
-        frame.removeAttribute("src");
-        frame.srcdoc = "";
-        openSourceLink.href = app.url;
+        document.body.classList.add("locked");
+        openSource.href = link.href;
 
-        if (!history.state || history.state.buildoraApp !== true) {
+        if (!history.state || !history.state.buildoraApp) {
           history.pushState({ buildoraApp: true }, "", "#application");
         }
 
         try {
-          const response = await fetch(app.url, {
-            method: "GET",
-            cache: "no-cache"
-          });
+          const res = await fetch(link.href, { cache: "no-cache" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          let html = await res.text();
+          if (myToken !== token) return;
 
-          if (!response.ok) {
-            throw new Error("GitHub a répondu avec le code HTTP " + response.status + ".");
-          }
-
-          let html = await response.text();
-
-          if (app.token !== loadingToken) return;
-
-          /*
-           * Insère ou corrige la base URL.
-           * Cela évite de casser les chemins relatifs des ressources.
-           */
-          const baseTag = '<base href="' + app.base.replace(/"/g, "&quot;") + '">';
-
-          if (/<base\b[^>]*>/i.test(html)) {
-            html = html.replace(/<base\b[^>]*>/i, baseTag);
-          } else if (/<head\b[^>]*>/i.test(html)) {
-            html = html.replace(/<head\b[^>]*>/i, match => match + "\n" + baseTag);
-          } else {
-            html = "<!DOCTYPE html><html><head><meta charset=\"UTF-8\">" +
-              baseTag + "</head><body>" + html + "</body></html>";
-          }
-
-          /*
-           * Retire les éventuelles balises base en double.
-           * Le document doit conserver une seule URL de base.
-           */
-          let baseCount = 0;
-          html = html.replace(/<base\b[^>]*>/gi, tag => {
-            baseCount++;
-            return baseCount === 1 ? tag : "";
-          });
-
-          if (app.token !== loadingToken) return;
+          const baseTag = '<base href="' + link.dataset.base.replace(/"/g, "&quot;") + '">';
+          html = /<base\b[^>]*>/i.test(html)
+            ? html.replace(/<base\b[^>]*>/i, baseTag)
+            : html.replace(/<head\b[^>]*>/i, m => m + "\n" + baseTag);
 
           frame.srcdoc = html;
-          document.title = app.title + " — Buildora Studio";
-        } catch (error) {
-          if (app.token !== loadingToken) return;
-
-          console.error("Erreur de chargement de l'application :", error);
-          errorMessage.textContent =
-            "Le fichier HTML n'a pas pu être récupéré. Vérifie que le dépôt est public, que l'adresse du fichier est correcte et que le fichier existe. Détail : " +
-            error.message;
-
+          document.title = (link.dataset.title || "Application") + " — Buildora Studio";
+        } catch (err) {
+          if (myToken !== token) return;
+          errorMsg.textContent = "Impossible de récupérer le fichier source (" + err.message + ").";
           errorPanel.classList.add("visible");
         }
       }
 
-      /* Ouvre les applications au clic sans quitter le catalogue */
-      document.querySelectorAll("a[data-app]").forEach(link => {
-        link.addEventListener("click", event => {
-          event.preventDefault();
-          launchApplication(link);
-        });
-      });
-
-      /* Réessayer en conservant l'application sélectionnée */
-      retryButton.addEventListener("click", () => {
-        if (!currentApp) return;
-
-        const link = document.querySelector(
-          'a[data-app="' + CSS.escape(currentApp.title.toLowerCase()) + '"]'
-        );
-
-        if (link) {
-          launchApplication(link);
-        } else {
-          const app = currentApp;
-          const matchingLink = [...document.querySelectorAll("a[data-app]")]
-            .find(item => item.href === app.url);
-
-          if (matchingLink) launchApplication(matchingLink);
-        }
-      });
-
-      /*
-       * Fermer l'application revient au catalogue.
-       * Le bouton Retour du navigateur fonctionne également.
-       */
-      function closeApplication(goBack = true) {
+      function closeApp(goBack = true) {
         if (!viewer.classList.contains("visible")) return;
-
-        loadingToken++;
-        currentApp = null;
-
+        token++;
         viewer.classList.remove("visible");
         viewer.setAttribute("aria-hidden", "true");
         errorPanel.classList.remove("visible");
-        frame.removeAttribute("src");
-        frame.srcdoc = "";
-        document.body.classList.remove("app-open");
+        frame.removeAttribute("srcdoc");
+        document.body.classList.remove("locked");
         document.title = "Buildora Studio";
-        window.scrollTo(0, previousScrollY);
-
-        if (goBack && history.state && history.state.buildoraApp === true) {
-          history.back();
-        }
+        if (goBack && history.state && history.state.buildoraApp) history.back();
       }
 
-      closeButton.addEventListener("click", () => closeApplication(true));
-
-      window.addEventListener("popstate", () => {
-        if (viewer.classList.contains("visible")) {
-          closeApplication(false);
-        }
+      document.querySelectorAll("a[data-app]").forEach(a => {
+        a.addEventListener("click", e => {
+          e.preventDefault();
+          openApp(a);
+        });
       });
 
-      /* Échap ferme l'application depuis le clavier */
-      window.addEventListener("keydown", event => {
-        if (event.key === "Escape" && viewer.classList.contains("visible")) {
-          closeApplication(true);
+      document.getElementById("retry-app").addEventListener("click", () => {
+        if (activeLink) openApp(activeLink);
+      });
+      document.getElementById("close-app").addEventListener("click", () => closeApp(true));
+      window.addEventListener("popstate", () => closeApp(false));
+      window.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (viewer.classList.contains("visible")) closeApp(true);
+          else if (sheet.classList.contains("open")) setConsent("denied");
         }
       });
     })();
   </script>
- 
-<!-- Bannière de lecture du règlement — Buildora Studio -->
-<div id="reglement-banner" style="display: none;">
-  <div class="reglement-overlay"></div>
-
-  <div class="reglement-modal"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="reglement-title">
-
-    <div class="reglement-icon" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg"
-           width="34" height="34" viewBox="0 0 24 24"
-           fill="none" stroke="currentColor"
-           stroke-width="1.8" stroke-linecap="round"
-           stroke-linejoin="round">
-        <path d="M6 3h9l4 4v14H6z"/>
-        <path d="M14 3v5h5"/>
-        <path d="M9 13h7M9 17h7"/>
-      </svg>
-    </div>
-
-    <h2 id="reglement-title">Consentement &amp; Règlement</h2>
-
-    <p>
-     Nous utilisons Google Analytics afin d'améliorer Buildora Studio. 
-    </p>
-
-    <!-- MODIFIEZ LE LIEN CI-DESSOUS -->
-    <a class="reglement-link"
-       href="https://buildorastudio2023.github.io/Store/reglement.html"
-       target="_blank"
-       rel="noopener noreferrer">
-      Consulter le règlement
-    </a>
-
-    <button id="reglement-confirm" type="button">
-      J'ai lu le règlement et j'accepte la collecte de Google Analytics
-    </button>
-
-    <p class="reglement-note">
-      © 2026 Buildora Studio. Tous droits réservés.
-    </p>
-
-  </div>
-</div>
-
-<style>
-  #reglement-banner,
-  #reglement-banner * {
-    box-sizing: border-box;
-  }
-
-  #reglement-banner {
-    position: fixed;
-    inset: 0;
-    z-index: 2147483647;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-  }
-
-  #reglement-banner .reglement-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(10, 15, 30, 0.72);
-    backdrop-filter: blur(5px);
-  }
-
-  #reglement-banner .reglement-modal {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    padding: 32px 28px;
-    text-align: center;
-    color: #202536;
-    background: #fff;
-    border: 1px solid #e7eaf0;
-    border-radius: 18px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-    animation: reglement-appear 0.25s ease-out;
-  }
-
-  #reglement-banner .reglement-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 62px;
-    height: 62px;
-    margin: 0 auto 18px;
-    color: #315ee7;
-    background: #edf2ff;
-    border-radius: 16px;
-  }
-
-  #reglement-banner h2 {
-    margin: 0 0 14px;
-    font-size: 24px;
-    line-height: 1.3;
-  }
-
-  #reglement-banner p {
-    margin: 0 0 18px;
-    color: #626a7b;
-    font-size: 15px;
-    line-height: 1.65;
-  }
-
-  #reglement-banner .reglement-link {
-    display: inline-block;
-    margin-bottom: 22px;
-    color: #315ee7;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: underline;
-  }
-
-  #reglement-banner #reglement-confirm {
-    display: block;
-    width: 100%;
-    padding: 14px 18px;
-    color: #fff;
-    background: #315ee7;
-    border: 0;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s ease;
-  }
-
-  #reglement-banner #reglement-confirm:hover {
-    background: #244bc4;
-  }
-
-  #reglement-banner #reglement-confirm:focus-visible,
-  #reglement-banner .reglement-link:focus-visible {
-    outline: 3px solid #8ba8ff;
-    outline-offset: 3px;
-  }
-
-  #reglement-banner .reglement-note {
-    margin: 14px 0 0;
-    font-size: 11px;
-    line-height: 1.5;
-    color: #858b98;
-  }
-
-  @keyframes reglement-appear {
-    from {
-      opacity: 0;
-      transform: translateY(8px) scale(0.98);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  @media (max-width: 480px) {
-    #reglement-banner .reglement-modal {
-      padding: 26px 20px;
-    }
-
-    #reglement-banner h2 {
-      font-size: 22px;
-    }
-  }
-</style>
-
-<script>
-(function () {
-  const STORAGE_KEY = "buildora_reglement_lu_v1";
-  const banner = document.getElementById("reglement-banner");
-  const confirmButton = document.getElementById("reglement-confirm");
-
-  if (!banner || !confirmButton) return;
-
-  // Déjà confirmé sur ce navigateur : ne rien afficher.
-  try {
-    if (localStorage.getItem(STORAGE_KEY) === "1") {
-      banner.remove();
-      return;
-    }
-  } catch (error) {
-    // Si le stockage est bloqué, la bannière reste utilisable.
-  }
-
-  // Première visite : afficher la bannière.
-  banner.style.display = "flex";
-  document.body.style.overflow = "hidden";
-
-  confirmButton.focus();
-
-  confirmButton.addEventListener("click", function () {
-    // Enregistrer la confirmation avant de fermer.
-    try {
-      localStorage.setItem(STORAGE_KEY, "1");
-    } catch (error) {
-      // Le masquage fonctionne pour cette page même si
-      // le navigateur interdit l'enregistrement.
-    }
-
-    banner.remove();
-    document.body.style.overflow = "";
-  });
-})();
-</script>
-
 </body>
 </html>
