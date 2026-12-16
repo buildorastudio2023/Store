@@ -820,10 +820,10 @@
           <div class="suite-foot">
             <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 27.0.0</span>
             <a class="btn-pill btn-primary"
-               href="https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/Torreia.html"
-               data-app="torreia"
+               href="https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/CaissePro.html"
+               data-app="caissepro"
                data-base="https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/"
-               data-title="Torreia">
+               data-title="CaissePro">
               Ouvrir
             </a>
           </div>
@@ -1128,28 +1128,32 @@
         viewer.classList.remove("visible");
         viewer.setAttribute("aria-hidden", "true");
         errorPanel.classList.remove("visible");
-        frame.removeAttribute("srcdoc");
         document.body.classList.remove("locked");
+        frame.removeAttribute("srcdoc");
         document.title = "Buildora Studio";
-        if (goBack && history.state && history.state.buildoraApp) history.back();
+        if (goBack && history.state && history.state.buildoraApp) {
+          history.back();
+        }
       }
 
-      document.querySelectorAll("a[data-app]").forEach(a => {
-        a.addEventListener("click", e => {
+      document.querySelectorAll("a[data-app]").forEach(link => {
+        link.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
-          openApp(a);
+          openApp(link);
         });
       });
 
       document.getElementById("retry-app").addEventListener("click", () => {
         if (activeLink) openApp(activeLink);
       });
-      window.addEventListener("popstate", () => closeApp(false));
-      window.addEventListener("keydown", e => {
-        if (e.key === "Escape") {
-          if (viewer.classList.contains("visible")) closeApp(true);
-          else if (sheet.classList.contains("open")) setConsent("denied");
-        }
+
+      window.addEventListener("popstate", () => {
+        if (viewer.classList.contains("visible")) closeApp(false);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && viewer.classList.contains("visible")) closeApp(true);
       });
     })();
   </script>
