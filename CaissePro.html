@@ -256,10 +256,21 @@
       background: var(--accent-hover);
     }
 
-    .hero-note {
-      margin-top: 16px;
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
+    .privacy-link-wrap {
+      margin-top: 14px;
+    }
+
+    .privacy-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s ease;
+    }
+
+    .privacy-link:hover {
+      color: var(--accent-hover);
     }
 
     /* Sections de défilement */
@@ -289,18 +300,29 @@
       max-width: 38ch;
     }
 
-    /* Galerie d'aperçus */
+    /* Galerie d'aperçus : défilement horizontal type App Store */
     .gallery-container {
       display: flex;
-      flex-direction: column;
-      gap: 28px;
+      flex-direction: row;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 2px;
+      padding-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--hairline) transparent;
     }
 
     .app-preview {
+      flex: 0 0 min(78vw, 680px);
+      scroll-snap-align: start;
       background: var(--surface-solid);
       border: 1px solid var(--hairline);
       border-radius: var(--radius-card);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     .window-header {
@@ -310,6 +332,7 @@
       align-items: center;
       gap: 8px;
       border-bottom: 1px solid var(--hairline);
+      flex-shrink: 0;
     }
 
     .dot {
@@ -323,12 +346,15 @@
 
     .image-wrapper {
       width: 100%;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
+      background: var(--bg);
     }
 
     .mockup-image {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
@@ -406,7 +432,8 @@
       .hero .btn-pill { width: 100%; }
       .section { padding: 48px 0; }
       .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 24px; }
-      .gallery-container { gap: 18px; }
+      .app-preview { flex: 0 0 86vw; }
+      .image-wrapper { aspect-ratio: 4 / 3; }
       .feature-card { padding: 22px; border-radius: 20px; }
     }
   </style>
@@ -446,8 +473,8 @@
          rel="noopener noreferrer">
         Bientôt disponible !
       </a>
-      <p class="hero-note">
-        <strong>REMARQUE</strong> : Windows peut signaler ce logiciel comme suspect, car il n’est pas encore certifié.
+      <p class="privacy-link-wrap">
+        <a href="https://buildorastudio2023.github.io/CaissePro/" class="privacy-link">Politique de confidentialité</a>
       </p>
     </section>
 
