@@ -309,7 +309,7 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 24px;
-      margin-bottom: 48px;
+      margin-bottom: 36px;
     }
 
     .section-head h2 {
@@ -325,46 +325,155 @@
       max-width: 36ch;
     }
 
-    /* Réalisation : Le Dernier Verrou */
-    .showcase-card {
+    /* Bibliothèque façon App Store */
+    .store-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
-      padding: 36px;
-      border-radius: var(--radius-card);
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--hairline);
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
     }
 
-    .showcase-meta {
+    .filter-pills {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .showcase-meta img {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .store-search {
+      width: min(100%, 280px);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface-solid);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .store-search:focus {
+      border-color: var(--accent);
+    }
+
+    .appstore-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 24px;
+      border-radius: var(--radius-card);
+      background: var(--surface-solid);
+      border: 1px solid var(--hairline);
+      transition: transform 0.45s var(--ease-apple), border-color 0.3s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(128, 128, 128, 0.28);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
       object-fit: cover;
       border: 1px solid var(--hairline);
+      background: var(--bg);
       flex-shrink: 0;
     }
 
-    .showcase-meta h3 {
-      font-size: 1.375rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .app-titles {
+      flex: 1;
+      min-width: 0;
     }
 
-    .status-pill {
-      display: inline-flex;
+    .app-cat {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .app-titles h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-creator {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-get {
+      padding: 8px 18px;
+      min-height: 36px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .app-desc {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .app-meta {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      font-size: 0.875rem;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.78rem;
       color: var(--ink-secondary);
     }
 
@@ -373,65 +482,19 @@
       height: 7px;
       border-radius: 50%;
       background: #30d158;
+      display: inline-block;
+      margin-right: 6px;
     }
 
-    .dot.pending {
-      background: #0a84ff;
-    }
-
-    /* Suite d'applications */
-    .suite-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .suite-item {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 32px;
-      padding: 32px;
+    .store-state {
+      grid-column: 1 / -1;
+      padding: 40px 24px;
+      text-align: center;
       border-radius: var(--radius-card);
-      background: var(--surface-solid);
+      background: var(--surface);
       border: 1px solid var(--hairline);
-      transition: transform 0.5s var(--ease-apple), border-color 0.3s ease;
-    }
-
-    .suite-item:hover {
-      transform: translateY(-4px);
-      border-color: rgba(128, 128, 128, 0.28);
-    }
-
-    .suite-domain {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .suite-item h3 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      margin-bottom: 12px;
-    }
-
-    .suite-item p {
       color: var(--ink-secondary);
-      font-size: 0.9375rem;
-    }
-
-    .suite-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 20px;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.8125rem;
-      color: var(--ink-secondary);
+      font-size: 0.95rem;
     }
 
     /* Chronologie éditoriale — À propos */
@@ -572,7 +635,7 @@
       color: var(--ink);
     }
 
-    /* Visionneuse plein écran (CaissePro & PatchWork) */
+    /* Visionneuse plein écran (applications non indépendantes) */
     #app-viewer {
       display: none;
       position: fixed;
@@ -696,11 +759,10 @@
     }
 
     @media (max-width: 900px) {
-      .suite-grid,
+      .appstore-grid,
       .story-grid,
       .meta-columns { grid-template-columns: 1fr; }
-      .stage-band,
-      .showcase-card { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
+      .stage-band { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
       .story-sticky { position: static; }
     }
 
@@ -717,18 +779,14 @@
       .stage-band { margin: 28px 0 40px; padding: 32px 22px; gap: 24px; }
       .stage-band .btn-pill { width: 100%; }
       .section { padding: 52px 0; }
-      .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 28px; }
-      .showcase-card,
-      .suite-item,
+      .section-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 24px; }
+      .store-search { width: 100%; }
+      .app-card,
       .era,
       .meta-box,
       .consent-card,
-      .error-box { padding: 22px; border-radius: 20px; }
-      .showcase-meta { gap: 16px; }
-      .showcase-meta img { width: 58px; height: 58px; border-radius: 14px; }
-      .suite-item { gap: 24px; }
-      .suite-foot { flex-direction: column; align-items: stretch; gap: 14px; }
-      .suite-foot .btn-pill { width: 100%; }
+      .error-box { padding: 20px; border-radius: 20px; }
+      .app-icon { width: 56px; height: 56px; border-radius: 14px; }
       #consent-sheet { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
       .consent-row { flex-direction: column; align-items: stretch; }
       .consent-actions { width: 100%; }
@@ -751,7 +809,6 @@
       <nav aria-label="Navigation principale">
         <ul class="nav">
           <li><a href="#store" aria-current="true">Store</a></li>
-          <li><a href="#realisations">Réalisations</a></li>
           <li><a href="#apropos">À propos</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -782,92 +839,24 @@
       </div>
     </section>
 
-    <section id="realisations" class="wrap section">
-      <div class="section-head" data-reveal>
-        <h2>Réalisation</h2>
-        <p>Un projet original développé en interne par Buildora Studio.</p>
-      </div>
-
-      <div class="showcase-card" data-reveal>
-        <div class="showcase-meta">
-          <img src="https://i.ibb.co/qMBZLNWk/Capture-d-cran-2026-12-15-210958.png" loading="lazy" alt="Aperçu CaissePro 27">
-          <div>
-            <h3>CaissePro 27 - Logiciel de gestion de caisse</h3>
-            <div class="status-pill">
-              <span class="dot pending"></span>
-              Nouvelle version remplaçant Torreia 26, actuellement en développement.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section id="store" class="wrap section">
       <div class="section-head" data-reveal>
-        <h2>La suite</h2>
-        <p>CaissePro et PatchWork en iframe raw plein écran ; les autres liens dans un nouvel onglet.</p>
+        <h2>Bibliothèque</h2>
+        <p>Toutes les applications disponibles sur Buildora Store, chargées depuis le registre JSON.</p>
       </div>
 
-      <div class="suite-grid">
-        <article class="suite-item" data-reveal>
-          <div>
-            <span class="suite-domain">Productivité</span>
-            <h3>CaissePro 27</h3>
-            <p>
-              Logiciel de gestion de caisse nouvelle génération pour cafés et coffee shops.
-            </p>
-          </div>
-          <div class="suite-foot">
-            <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 27.0.0</span>
-            <a class="btn-pill btn-primary"
-               href="https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/CaissePro.html"
-               data-app="caissepro"
-               data-base="https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/"
-               data-title="CaissePro">
-              Ouvrir
-            </a>
-          </div>
-        </article>
+      <div class="store-toolbar" data-reveal>
+        <div class="filter-pills" id="category-filters" role="tablist" aria-label="Filtrer par catégorie"></div>
+        <input
+          type="search"
+          id="store-search"
+          class="store-search"
+          placeholder="Rechercher une app, un créateur..."
+          aria-label="Rechercher une application">
+      </div>
 
-        <article class="suite-item" data-reveal>
-          <div>
-            <span class="suite-domain">Surveillance audio &amp;</span>
-            <h3>VOICEGUARD AI</h3>
-            <p>
-              VoiceGuard AI est un logiciel de modération audio conçu pour les streamers. Détectez automatiquement les mots interdits et déclenchez un signal sonore de censure.
-            </p>
-          </div>
-          <div class="suite-foot">
-            <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 1.0</span>
-            <a class="btn-pill btn-primary"
-               href="https://buildorastudio2023.github.io/VOICEGUARD-AI/"
-               target="_blank"
-               rel="noopener noreferrer"
-               referrerpolicy="no-referrer">
-              Ouvrir
-            </a>
-          </div>
-        </article>
-
-        <article class="suite-item" data-reveal>
-          <div>
-            <span class="suite-domain">Production web</span>
-            <h3>PatchWork</h3>
-            <p>
-              Organisation et assemblage de projets web, de la préparation initiale jusqu'à la mise en page finale.
-            </p>
-          </div>
-          <div class="suite-foot">
-            <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 1.1</span>
-            <a class="btn-pill btn-primary"
-               href="https://raw.githubusercontent.com/buildorastudio2023/PatchWork/refs/heads/main/index.html"
-               data-app="patchwork"
-               data-base="https://buildorastudio2023.github.io/PatchWork/"
-               data-title="PatchWork">
-              Ouvrir
-            </a>
-          </div>
-        </article>
+      <div class="appstore-grid" id="app-library" aria-live="polite">
+        <div class="store-state">Chargement de la bibliothèque…</div>
       </div>
     </section>
 
@@ -1080,56 +1069,43 @@
         document.body.classList.add("locked");
       });
 
-      /* 4. Tout lien hors CaissePro et PatchWork s'ouvre dans un nouvel onglet */
-      const iframeAppSelector = 'a[data-app="caissepro"], a[data-app="patchwork"]';
-      document.querySelectorAll("a[href]").forEach(a => {
-        if (a.matches(iframeAppSelector)) return;
-        const rawHref = a.getAttribute("href").trim();
-        if (!rawHref || rawHref === "#" || rawHref.startsWith("#") || rawHref.toLowerCase().startsWith("mailto:") || rawHref.toLowerCase().startsWith("javascript:")) {
-          return;
-        }
-        a.target = "_blank";
-        const relParts = new Set((a.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
-        relParts.add("noopener");
-        relParts.add("noreferrer");
-        a.setAttribute("rel", [...relParts].join(" "));
-      });
-
-      /* 5. Visionneuse plein écran (CaissePro & PatchWork en iframe raw) */
+      /* 4. Visionneuse plein écran (pour les apps où independent === false) */
       const viewer = document.getElementById("app-viewer");
       const frame = document.getElementById("app-frame");
       const errorPanel = document.getElementById("app-error");
       const errorMsg = document.getElementById("app-error-message");
       const openSource = document.getElementById("open-source");
-      let activeLink = null;
+      let activeApp = null;
       let token = 0;
 
-      async function openApp(link) {
-        activeLink = link;
+      async function openApp(app) {
+        activeApp = app;
         const myToken = ++token;
         viewer.classList.add("visible");
         viewer.setAttribute("aria-hidden", "false");
         errorPanel.classList.remove("visible");
         document.body.classList.add("locked");
-        openSource.href = link.href;
+        openSource.href = app.url;
 
         if (!history.state || !history.state.buildoraApp) {
           history.pushState({ buildoraApp: true }, "", "#application");
         }
 
         try {
-          const res = await fetch(link.href, { cache: "no-cache" });
+          const res = await fetch(app.url, { cache: "no-cache" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           let html = await res.text();
           if (myToken !== token) return;
 
-          const baseTag = '<base href="' + link.dataset.base.replace(/"/g, "&quot;") + '">';
-          html = /<base\b[^>]*>/i.test(html)
-            ? html.replace(/<base\b[^>]*>/i, baseTag)
-            : html.replace(/<head\b[^>]*>/i, m => m + "\n" + baseTag);
+          if (app.base) {
+            const baseTag = '<base href="' + app.base.replace(/"/g, "&quot;") + '">';
+            html = /<base\b[^>]*>/i.test(html)
+              ? html.replace(/<base\b[^>]*>/i, baseTag)
+              : html.replace(/<head\b[^>]*>/i, m => m + "\n" + baseTag);
+          }
 
           frame.srcdoc = html;
-          document.title = (link.dataset.title || "Application") + " — Buildora Studio";
+          document.title = (app.titre || "Application") + " — Buildora Studio";
         } catch (err) {
           if (myToken !== token) return;
           errorMsg.textContent = "Impossible de récupérer le fichier source (" + err.message + ").";
@@ -1151,16 +1127,8 @@
         }
       }
 
-      document.querySelectorAll(iframeAppSelector).forEach(link => {
-        link.addEventListener("click", (e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          openApp(link);
-        });
-      });
-
       document.getElementById("retry-app").addEventListener("click", () => {
-        if (activeLink) openApp(activeLink);
+        if (activeApp) openApp(activeApp);
       });
 
       window.addEventListener("popstate", () => {
@@ -1170,6 +1138,109 @@
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && viewer.classList.contains("visible")) closeApp(true);
       });
+
+      /* 5. Chargement dynamique de la bibliothèque depuis apps.json */
+      const libraryEl = document.getElementById("app-library");
+      const filtersEl = document.getElementById("category-filters");
+      const searchEl = document.getElementById("store-search");
+      let allApps = [];
+      let activeCategory = "Toutes";
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderFilters() {
+        const categories = ["Toutes", ...new Set(allApps.map(a => a.categorie).filter(Boolean))];
+        filtersEl.innerHTML = categories.map(cat => `
+          <button type="button"
+                  class="filter-btn ${cat === activeCategory ? "active" : ""}"
+                  data-cat="${escapeHtml(cat)}">
+            ${escapeHtml(cat)}
+          </button>
+        `).join("");
+
+        filtersEl.querySelectorAll("button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.dataset.cat;
+            renderFilters();
+            renderApps();
+          });
+        });
+      }
+
+      function renderApps() {
+        const q = searchEl.value.trim().toLowerCase();
+        const filtered = allApps.filter(app => {
+          const matchCat = activeCategory === "Toutes" || app.categorie === activeCategory;
+          const haystack = [app.titre, app.description, app.categorie, app.createur].join(" ").toLowerCase();
+          return matchCat && (!q || haystack.includes(q));
+        });
+
+        if (!filtered.length) {
+          libraryEl.innerHTML = '<div class="store-state">Aucune application ne correspond à votre recherche.</div>';
+          return;
+        }
+
+        libraryEl.innerHTML = filtered.map((app, index) => {
+          const isIndependent = Boolean(app.independent);
+          const linkAttrs = isIndependent
+            ? 'target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"'
+            : `data-index="${index}"`;
+          const modeLabel = isIndependent ? "Ouverture externe" : "Lecteur intégré";
+
+          return `
+            <article class="app-card">
+              <div class="app-header">
+                <img class="app-icon" src="${escapeHtml(app.logo)}" alt="Logo de ${escapeHtml(app.titre)}" loading="lazy">
+                <div class="app-titles">
+                  <span class="app-cat">${escapeHtml(app.categorie)}</span>
+                  <h3>${escapeHtml(app.titre)}</h3>
+                  <div class="app-creator">${escapeHtml(app.createur)}</div>
+                </div>
+                <a class="btn-pill btn-primary btn-get" href="${escapeHtml(app.url)}" ${linkAttrs}>
+                  Ouvrir
+                </a>
+              </div>
+              <p class="app-desc">${escapeHtml(app.description)}</p>
+              <div class="app-meta">
+                <span><i class="dot"></i>Version ${escapeHtml(app.version)}</span>
+                <span>${modeLabel}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        libraryEl.querySelectorAll("a[data-index]").forEach(link => {
+          const app = filtered[Number(link.dataset.index)];
+          link.addEventListener("click", (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            openApp(app);
+          });
+        });
+      }
+
+      async function loadApps() {
+        try {
+          const res = await fetch("./apps.json", { cache: "no-cache" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (!Array.isArray(data)) throw new Error("Format JSON invalide (un tableau est attendu).");
+          allApps = data;
+          renderFilters();
+          renderApps();
+        } catch (err) {
+          libraryEl.innerHTML = `<div class="store-state">Impossible de charger apps.json (${escapeHtml(err.message)}).</div>`;
+        }
+      }
+
+      searchEl.addEventListener("input", renderApps);
+      loadApps();
     })();
   </script>
 </body>
