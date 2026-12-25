@@ -572,7 +572,7 @@
       color: var(--ink);
     }
 
-    /* Visionneuse plein écran */
+    /* Visionneuse plein écran (réservée à CaissePro) */
     #app-viewer {
       display: none;
       position: fixed;
@@ -790,7 +790,7 @@
 
       <div class="showcase-card" data-reveal>
         <div class="showcase-meta">
-          <img src="https://i.ibb.co/qMBZLNWk/Capture-d-cran-2026-12-15-210958.png" loading="lazy">
+          <img src="https://i.ibb.co/qMBZLNWk/Capture-d-cran-2026-12-15-210958.png" loading="lazy" alt="Aperçu CaissePro 27">
           <div>
             <h3>CaissePro 27 - Logiciel de gestion de caisse</h3>
             <div class="status-pill">
@@ -805,7 +805,7 @@
     <section id="store" class="wrap section">
       <div class="section-head" data-reveal>
         <h2>La suite</h2>
-        <p>Trois logiciels distincts, ouverts en plein écran sans quitter votre session.</p>
+        <p>CaissePro en iframe raw plein écran ; les autres logiciels s'ouvrent dans un nouvel onglet.</p>
       </div>
 
       <div class="suite-grid">
@@ -841,9 +841,8 @@
             <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 1.0</span>
             <a class="btn-pill btn-primary"
                href="https://buildorastudio2023.github.io/VOICEGUARD-AI/"
-               data-app="VoiceGuard AI"
-               data-base="https://buildorastudio2023.github.io/Edu-Lycee/"
-               data-title="VoiceGuard AI">
+               target="_blank"
+               rel="noopener noreferrer">
               Ouvrir
             </a>
           </div>
@@ -861,9 +860,8 @@
             <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 1.1</span>
             <a class="btn-pill btn-primary"
                href="https://raw.githubusercontent.com/buildorastudio2023/PatchWork/refs/heads/main/index.html"
-               data-app="patchwork"
-               data-base="https://buildorastudio2023.github.io/PatchWork/"
-               data-title="PatchWork">
+               target="_blank"
+               rel="noopener noreferrer">
               Ouvrir
             </a>
           </div>
@@ -937,7 +935,7 @@
   <div id="app-viewer" aria-hidden="true">
     <iframe
       id="app-frame"
-      title="Application Buildora Studio"
+      title="CaissePro — Buildora Studio"
       sandbox="allow-scripts allow-forms allow-popups allow-modals"
       referrerpolicy="strict-origin-when-cross-origin">
     </iframe>
@@ -1080,7 +1078,21 @@
         document.body.classList.add("locked");
       });
 
-      /* 4. Visionneuse plein écran */
+      /* 4. Tout lien hors CaissePro s'ouvre dans un nouvel onglet */
+      document.querySelectorAll("a[href]").forEach(a => {
+        if (a.matches('a[data-app="caissepro"]')) return;
+        const rawHref = a.getAttribute("href").trim();
+        if (!rawHref || rawHref === "#" || rawHref.startsWith("#") || rawHref.toLowerCase().startsWith("mailto:") || rawHref.toLowerCase().startsWith("javascript:")) {
+          return;
+        }
+        a.target = "_blank";
+        const relParts = new Set((a.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
+        relParts.add("noopener");
+        relParts.add("noreferrer");
+        a.setAttribute("rel", [...relParts].join(" "));
+      });
+
+      /* 5. Visionneuse plein écran (réservée à CaissePro en iframe raw) */
       const viewer = document.getElementById("app-viewer");
       const frame = document.getElementById("app-frame");
       const errorPanel = document.getElementById("app-error");
@@ -1114,7 +1126,7 @@
             : html.replace(/<head\b[^>]*>/i, m => m + "\n" + baseTag);
 
           frame.srcdoc = html;
-          document.title = (link.dataset.title || "Application") + " — Buildora Studio";
+          document.title = (link.dataset.title || "CaissePro") + " — Buildora Studio";
         } catch (err) {
           if (myToken !== token) return;
           errorMsg.textContent = "Impossible de récupérer le fichier source (" + err.message + ").";
@@ -1136,7 +1148,7 @@
         }
       }
 
-      document.querySelectorAll("a[data-app]").forEach(link => {
+      document.querySelectorAll('a[data-app="caissepro"]').forEach(link => {
         link.addEventListener("click", (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
