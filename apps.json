@@ -1,0 +1,38 @@
+[
+  {
+    "id": "caissepro",
+    "logo": "https://i.ibb.co/qMBZLNWk/Capture-d-cran-2026-12-15-210958.png",
+    "titre": "CaissePro 27",
+    "description": "Logiciel de gestion de caisse nouvelle génération pour cafés et coffee shops.",
+    "version": "27.0.0",
+    "categorie": "Productivité",
+    "createur": "Buildora Studio",
+    "url": "https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/CaissePro.html",
+    "base": "https://raw.githubusercontent.com/buildorastudio2023/Store/refs/heads/main/",
+    "independent": false
+  },
+  {
+    "id": "voiceguard-ai",
+    "logo": "https://i.postimg.cc/wvGDsjXM/Code-Generated-Image.png",
+    "titre": "VOICEGUARD AI",
+    "description": "Logiciel de modération audio conçu pour les streamers. Détectez automatiquement les mots interdits et déclenchez un signal sonore de censure.",
+    "version": "1.0",
+    "categorie": "Surveillance audio",
+    "createur": "Buildora Studio",
+    "url": "https://buildorastudio2023.github.io/VOICEGUARD-AI/",
+    "base": "",
+    "independent": true
+  },
+  {
+    "id": "patchwork",
+    "logo": "https://i.postimg.cc/wvGDsjXM/Code-Generated-Image.png",
+    "titre": "PatchWork",
+    "description": "Organisation et assemblage de projets web, de la préparation initiale jusqu'à la mise en page finale.",
+    "version": "1.1",
+    "categorie": "Production web",
+    "createur": "Buildora Studio",
+    "url": "https://raw.githubusercontent.com/buildorastudio2023/PatchWork/refs/heads/main/index.html",
+    "base": "https://buildorastudio2023.github.io/PatchWork/",
+    "independent": false
+  }
+]
