@@ -572,7 +572,7 @@
       color: var(--ink);
     }
 
-    /* Visionneuse plein écran (réservée à CaissePro) */
+    /* Visionneuse plein écran (CaissePro & PatchWork) */
     #app-viewer {
       display: none;
       position: fixed;
@@ -805,7 +805,7 @@
     <section id="store" class="wrap section">
       <div class="section-head" data-reveal>
         <h2>La suite</h2>
-        <p>CaissePro en iframe raw plein écran ; les autres logiciels s'ouvrent dans un nouvel onglet.</p>
+        <p>CaissePro et PatchWork en iframe raw plein écran ; les autres liens dans un nouvel onglet.</p>
       </div>
 
       <div class="suite-grid">
@@ -860,8 +860,9 @@
             <span><i class="dot" style="display:inline-block;margin-right:6px;"></i>V 1.1</span>
             <a class="btn-pill btn-primary"
                href="https://raw.githubusercontent.com/buildorastudio2023/PatchWork/refs/heads/main/index.html"
-               target="_blank"
-               rel="noopener noreferrer">
+               data-app="patchwork"
+               data-base="https://buildorastudio2023.github.io/PatchWork/"
+               data-title="PatchWork">
               Ouvrir
             </a>
           </div>
@@ -935,7 +936,7 @@
   <div id="app-viewer" aria-hidden="true">
     <iframe
       id="app-frame"
-      title="CaissePro — Buildora Studio"
+      title="Application Buildora Studio"
       sandbox="allow-scripts allow-forms allow-popups allow-modals"
       referrerpolicy="strict-origin-when-cross-origin">
     </iframe>
@@ -1078,9 +1079,10 @@
         document.body.classList.add("locked");
       });
 
-      /* 4. Tout lien hors CaissePro s'ouvre dans un nouvel onglet */
+      /* 4. Tout lien hors CaissePro et PatchWork s'ouvre dans un nouvel onglet */
+      const iframeAppSelector = 'a[data-app="caissepro"], a[data-app="patchwork"]';
       document.querySelectorAll("a[href]").forEach(a => {
-        if (a.matches('a[data-app="caissepro"]')) return;
+        if (a.matches(iframeAppSelector)) return;
         const rawHref = a.getAttribute("href").trim();
         if (!rawHref || rawHref === "#" || rawHref.startsWith("#") || rawHref.toLowerCase().startsWith("mailto:") || rawHref.toLowerCase().startsWith("javascript:")) {
           return;
@@ -1092,7 +1094,7 @@
         a.setAttribute("rel", [...relParts].join(" "));
       });
 
-      /* 5. Visionneuse plein écran (réservée à CaissePro en iframe raw) */
+      /* 5. Visionneuse plein écran (CaissePro & PatchWork en iframe raw) */
       const viewer = document.getElementById("app-viewer");
       const frame = document.getElementById("app-frame");
       const errorPanel = document.getElementById("app-error");
@@ -1126,7 +1128,7 @@
             : html.replace(/<head\b[^>]*>/i, m => m + "\n" + baseTag);
 
           frame.srcdoc = html;
-          document.title = (link.dataset.title || "CaissePro") + " — Buildora Studio";
+          document.title = (link.dataset.title || "Application") + " — Buildora Studio";
         } catch (err) {
           if (myToken !== token) return;
           errorMsg.textContent = "Impossible de récupérer le fichier source (" + err.message + ").";
@@ -1148,7 +1150,7 @@
         }
       }
 
-      document.querySelectorAll('a[data-app="caissepro"]').forEach(link => {
+      document.querySelectorAll(iframeAppSelector).forEach(link => {
         link.addEventListener("click", (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
